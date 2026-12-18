@@ -1,0 +1,19 @@
+<section id="filmControls" aria-labelledby="filmLabel" aria-roledescription="开场动画">
+    <div id="filmLabel">ASTERRA·星临　落指于地球，抬头见星河　Anywhere on Earth. A Universe Above.</div>
+    <button id="introAudio" type="button" aria-pressed="false" aria-label="开启配乐" title="《星海序曲》 · M">
+      <span class="disc" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor">
+        <circle class="ticks" cx="18" cy="18" r="16"/>
+        <path class="soundPlay" d="M15 12.7 23.3 18 15 23.3Z" fill="currentColor" stroke-linejoin="round"/>
+        <path class="soundWaves" d="M11 16v4m3.5-8v12m3.5-9v6m3.5-11v16m3.5-10v4" stroke-linecap="round" stroke-width="1.55"/>
+      </svg></span>
+      <span id="introSoundState">开启配乐</span>
+    </button>
+    <button id="skipIntro" type="button" title="跳过片头 · Esc">
+      <span>跳过片头</span>
+      <span class="disc" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor">
+        <circle class="ticks" cx="18" cy="18" r="16"/>
+        <circle id="skipTrack" cx="18" cy="18" r="16" pathLength="100"/>
+        <path d="m13.5 13.6 4.5 4.4-4.5 4.4m5.5-8.8 4.5 4.4-4.5 4.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"/>
+      </svg></span>
+    </button>
+  </section>

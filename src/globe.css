@@ -1,0 +1,344 @@
+/* Atlas cover */
+#globe{--left:clamp(44px,7.65vw,192px);--controls:clamp(245px,18.8vw,345px);--planet-x:65%;--planet-y:50%;--disc:min(79.5vh,53vw);position:absolute;inset:0;overflow:hidden;z-index:4;background:#030913;isolation:isolate;transition:opacity .52s}
+#globe canvas{position:absolute;inset:0;width:100%;height:100%;outline:0}
+#planet,#space{pointer-events:none}
+#pins{cursor:grab;touch-action:none}
+#pins:active{cursor:grabbing}
+#pins:focus-visible{box-shadow:inset 0 0 0 1px #f1d19499}
+#planet{background:transparent}
+#globe:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,#020a17ba 0%,#030b1555 25%,transparent 46%),linear-gradient(#030b1769,transparent 15%,transparent 83%,#02071177)}
+#globe .earthTools,#globe .destination,#globe .worldRail,#globe .earthBottom,#globe .directions{position:absolute;z-index:2;text-shadow:var(--shade);transition:opacity .4s,transform .55s cubic-bezier(.2,.65,.28,1)}
+#globe button:not(#enter){text-shadow:var(--shade)}
+#globe .earthTools{left:calc(var(--edge) + env(safe-area-inset-left));right:calc(var(--edge) + env(safe-area-inset-right));top:calc(var(--lift) + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#globe .earthTools button{pointer-events:auto}
+.brand,.earthMenu,.station,.departure,.coords,.directions,.earthBottom,.score,.bars,#almanac{display:flex;align-items:center}
+.brand{gap:17px;font:normal clamp(22px,1.66vw,32px)/1.14 var(--serif);letter-spacing:.185em}
+.brand small{display:block;font:500 clamp(8px,.59vw,11px)/1 var(--number);letter-spacing:.365em;color:#eacb94;margin:10px 0 0 1px}
+.earthMenu{gap:6px}
+#finder{height:42px;border:1px solid #c4d9f13a;border-radius:22px;background:#0714238a;font-size:13px;color:#e1e7ec;letter-spacing:.052em;padding:0 13px 0 17px;gap:11px;min-width:clamp(222px,16vw,294px);margin-right:18px;backdrop-filter:blur(7px);text-align:left}
+#finder svg{width:18px;height:18px;color:var(--gold)}
+#finder kbd{margin-left:auto;color:#acbbc9;border:1px solid #cbd6fc36;font:13px/18px var(--number);border-radius:4px;width:18px;height:20px;text-align:center}
+#expand:after{right:0}
+#globe .destination{top:49.7%;left:calc(var(--left) + env(safe-area-inset-left));width:var(--controls);transform:translateY(-50%);pointer-events:none}
+#globe .destination button{pointer-events:auto}
+.station{font-size:clamp(13px,.96vw,16px);line-height:1.12;gap:11px;letter-spacing:.13em;color:#e7c993;width:max-content;max-width:125%}
+.station svg{width:17px;height:19px}
+#nation{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:2.23em;max-width:63%;flex-shrink:0}
+.station i{display:block;width:27px;height:1px;background:#e0c89d83;margin:0 3px;flex-shrink:0}
+#roman{text-transform:uppercase;letter-spacing:.245em;font:500 clamp(10px,.8vw,14px)/1.28 var(--number);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #cityButton{width:max-content;margin:clamp(15px,2.1vh,27px) 0 clamp(15px,1.8vh,23px) -3px;font:400 clamp(56px,4.82vw,93px)/1.17 var(--serif);letter-spacing:.105em;gap:10px;color:#fff9ec;max-width:129%;white-space:normal;text-align:left;justify-content:flex-start}
+#cityButton svg{width:21px;height:21px;color:#eed7ae;margin-top:.24em}
+#destinationName{max-width:100%;overflow-wrap:anywhere;text-wrap:balance;min-width:0}
+#cityButton.long{font-size:clamp(33px,3vw,66px);letter-spacing:.045em}
+#cityButton.verylong{font-size:clamp(23px,2.1vw,39px);letter-spacing:.028em;line-height:1.25}
+#cityButton.verylong span{max-height:3.75em;overflow:auto;scrollbar-width:thin}
+.coords{color:#cbd6e4;gap:15px;font:400 clamp(13px,.96vw,17px)/1.4 var(--number);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.coords i,.directions i,#almanac i{height:3px;width:3px;background:#e6c99699;border-radius:50%;flex-shrink:0}
+.departure{border-top:1px solid #bcd9ff3b;margin-top:clamp(23px,4.4vh,51px);padding:clamp(12px,1.6vh,21px) 0 3px;justify-content:space-between}
+.departure button{height:32px;gap:9px;letter-spacing:.07em;font:400 clamp(14px,1.02vw,18px) var(--number);font-variant-numeric:tabular-nums;color:#f6f5ef}
+.departure svg:first-child{color:#e8c993;width:18px;height:18px}
+.departure svg:last-child{width:14px;height:14px;color:#cbd4dc}
+.departure b{height:13px}
+#almanac{color:#b7c7d6;font-size:clamp(11px,.79vw,14px);gap:12px;letter-spacing:.075em;margin-top:3px}
+#whenZone{font-family:var(--number),var(--sans);letter-spacing:.045em}
+#enter{color:#101927;width:100%;height:clamp(53px,6.55vh,68px);font:500 clamp(16px,1.13vw,20px)/1 var(--sans);letter-spacing:.25em;padding:0 9%;gap:22px;margin-top:clamp(24px,4vh,46px);background:linear-gradient(112deg,#fae8c1,#f6d899 52%,#e5bc7c);border:1px solid #ffeac0a1;border-radius:6px;box-shadow:0 6px 33px #d9a25119,inset 0 1px 1px #fffae95a;transition:filter .25s,box-shadow .28s,transform .22s;position:relative;overflow:hidden}
+#enter:before{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 31%,#fffcef66,transparent 62%);transform:translateX(-89%)}
+#enter svg{width:28px;height:28px;stroke-width:1.4;transition:transform .4s}
+#enter:active{transform:scale(.985)}
+.polar{color:#ffdaa2;letter-spacing:.055em;font-size:12px;text-shadow:var(--shade)}
+#polar{position:absolute;top:100%;margin-top:11px;left:0;height:29px}
+#skyWeather{position:absolute;top:calc(var(--lift) + 56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:6px 13px;background:#071423a6;border-radius:14px;max-width:100%}
+#globe .worldRail{right:calc(var(--edge) - 4px + env(safe-area-inset-right));top:var(--planet-y);transform:translateY(-50%);display:flex;align-items:center;flex-direction:column;color:#b1c6d7}
+.worldRail .tool{border-radius:50%;color:#e1e8f4}
+.worldRail .tool:after{right:112%;top:auto}
+.worldRail b{width:18px;height:1px;margin:3px 0}
+.worldRail svg{width:20px;height:20px}
+#earthCenter{margin-top:17px;color:#f0dab0}
+#earthCenter svg{width:23px;height:23px}
+.worldRail button:disabled{opacity:.38;cursor:default}
+#globe .earthBottom{left:calc(var(--edge) + env(safe-area-inset-left));bottom:calc(var(--lift) + env(safe-area-inset-bottom));gap:10px}
+.score{gap:13px;text-align:left;height:44px}
+.playScore{display:grid;place-items:center;color:var(--gold);width:39px;height:39px;border-radius:50%;border:1px solid #ead19d77;transition:background .3s}
+.playScore svg{width:16px;height:16px;fill:currentColor;stroke-width:1.3}
+.playScore svg:first-child{margin-left:2px}
+.score[aria-pressed=true] svg:first-child,.score[aria-pressed=false] svg:last-child{display:none}
+.score strong,.score small{display:block}
+.score strong{font:400 14px/1.3 var(--serif);letter-spacing:.17em;color:#f1e4cb}
+.score small{color:#abb9c9;font-size:10px;line-height:1.4;letter-spacing:.07em;margin-top:4px}
+.bars{height:30px;gap:3px;margin-left:4px;color:#cbb17d}
+.bars i{display:block;background:currentColor;width:1px;height:6px;opacity:.8}
+.bars i:nth-child(2n){height:11px;animation-delay:-.6s!important}
+.bars i:nth-child(3n){height:17px;animation-delay:-.84s!important}
+.bars i:nth-child(5n){height:22px;animation-delay:-.29s!important}
+.bars i:nth-child(7n){height:15px;animation-delay:-.47s!important}
+.score[aria-pressed=true] i{animation:wave 1.4s ease-in-out infinite alternate}
+@keyframes wave{0%{transform:scaleY(.25)}37%{transform:scaleY(.99)}74%{transform:scaleY(.63)}100%{transform:scaleY(1.25)}}
+#mute{min-width:35px;color:#d5d4cb}
+#mute:after{top:auto;bottom:110%}
+#mute svg{width:18px;height:18px}
+#globe .directions{color:#c4d0dc;gap:13px;letter-spacing:.12em;font-size:12px;left:var(--planet-x);bottom:calc(var(--lift) + 11px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+.directions svg{width:18px;height:18px;color:#eccf96}
+.directions i{margin:0 2px}
+.globe-open #hud{opacity:0}
+#loading{background:radial-gradient(ellipse at 50% 47%,#102038,transparent 48%),#030a14}
+#loading .emblem{height:48px;width:48px;display:grid;animation:orbitEntry 6s linear infinite;box-shadow:0 0 52px #76b6f759}
+#loading .emblem svg{width:60px;height:60px}
+#loading .emblem:before{right:4px;top:6.5px}
+#loading .emblem:after{width:30px;height:30px}
+#loading>span:last-child{color:#ebdcbe;font-size:21px;letter-spacing:.23em;margin-left:.23em}
+@keyframes orbitEntry{to{transform:rotate(360deg)}}
+[data-ready] #loading .emblem{animation-iteration-count:1}
+#globe .passage{pointer-events:none;position:absolute;z-index:3;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 49%,#92d4ff,#477eaf 27%,#09192d 69%)}
+#globe.boarding :is(.earthTools,.earthBottom,.destination,.worldRail,.directions){opacity:0;pointer-events:none}
+#globe.boarding .destination{transform:translate(-10px,-50%)}
+#globe.boarding .passage{animation:passage 1.28s ease-in-out forwards}
+@keyframes passage{0%,30%{opacity:0}62%{opacity:.34}100%{opacity:.14}}
+#globe.boarding{opacity:0;transition:opacity .66s .66s}
+#globe.landing{opacity:0;transition:none}
+#hud #place{max-width:25vw}
+#cityName,#country{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#country{max-width:6.5em;flex-shrink:3}
+#places,#dates,#times{backdrop-filter:blur(24px)}
+#places .row>span{overflow-wrap:anywhere}
+#places .row{padding:11px 6px}
+#places .row small{font:11px var(--number)}
+#places .row em{font:12px/1.5 var(--number)}
+#places .placeFoot{font-size:11px;letter-spacing:.03em;margin-top:10px}
+@media(min-width:741px) and (min-height:541px){
+  .globe-open :is(#places,#dates,#times){left:clamp(22px,6vw,170px);top:50%;bottom:auto;transform:translateY(-50%);width:clamp(360px,26vw,456px);max-height:calc(100% - 62px);border-radius:14px}
+  .globe-open #places .scroll{max-height:min(59vh,625px)}
+  .globe-open #cities .row small{font-size:12px}
+  #hud #place{max-width:21vw}
+}
+@media(hover:hover){
+  #finder:hover{background:#17263baf;border-color:#dbbd89a1}
+  #globe button:hover:not(#enter):not(:disabled),#skyWeather:hover{color:var(--light)}
+  .score:hover .playScore,.worldRail button:not(:disabled):hover{background:#f0d29a1f}
+  #enter:hover{filter:brightness(1.08);box-shadow:0 5px 40px #efc98d35}
+  #enter:hover:before{transform:translateX(88%);transition:transform 1s}
+  #enter:hover svg{transform:translateX(6px)}
+}
+@media(min-aspect-ratio:21/10){
+  #globe{--left:11vw;--planet-x:63%;--disc:79vh}
+}
+@media(max-width:1150px){
+  #globe{--left:6vw;--controls:237px;--planet-x:65.6%;--disc:min(76vh,52vw)}
+  #globe .worldRail{right:calc(1.35vw + env(safe-area-inset-right))}
+  #finder{min-width:205px}
+  #hud #place{max-width:19vw}
+}
+@media(max-height:660px) and (min-width:741px){
+  #globe{--disc:min(72vh,52vw);--controls:235px}
+  #cityButton{font-size:46px;margin-top:10px;margin-bottom:11px}
+  #cityButton.long{font-size:33px}
+  #cityButton.verylong{font-size:23px}
+  .departure{margin-top:18px;padding-top:9px}
+  #enter{margin-top:16px;height:46px}
+  #globe .directions{bottom:calc(var(--lift) + 7px)}
+}
+@media(max-width:900px) and (min-aspect-ratio:21/20){
+  #globe{--left:4.3vw;--controls:218px;--planet-x:65%;--disc:min(72vh,50vw)}
+  .departure button{gap:6px;font-size:13px}
+  .coords{font-size:12px;gap:12px}
+  .station{gap:7px}
+  #cityButton{font-size:49px}
+  #cityButton.long{font-size:31px}
+  #cityButton.verylong{font-size:22px}
+}
+@media(max-aspect-ratio:21/20){
+  #globe{--planet-x:50%;--planet-y:33.5%;--disc:min(48vh,84vw);--controls:min(80vw,330px)}
+  #globe:before{background:linear-gradient(#01061180,transparent 16%,transparent 49%,#0107139c 69%,#01071279)}
+  #globe .destination{left:50%;transform:translate(-50%,-50%);top:76%;text-align:center}
+  #globe .destination #from{display:flex;align-items:center;flex-direction:column}
+  #globe .destination .station{justify-content:center;font-size:12px;gap:9px;width:auto;max-width:100%}
+  .station svg{width:14px;height:16px}
+  #cityButton{font-size:clamp(38px,5.8vh,56px);margin:1vh -18px 1vh 0;max-width:100%;gap:4px}
+  #cityButton svg{width:16px;height:16px}
+  #cityButton.long{font-size:clamp(25px,4.65vh,38px)}
+  #cityButton.verylong{font-size:clamp(18px,2.95vh,28px)}
+  #cityButton.verylong span{max-height:2.5em}
+  .coords{font-size:clamp(11px,1.7vh,14px);letter-spacing:.115em;gap:13px}
+  .departure{margin-top:clamp(10px,2vh,22px);padding:clamp(6px,.85vh,11px) 4px 0}
+  .departure button{font-size:15px}
+  #almanac{justify-content:center;margin-top:1px}
+  #enter{height:clamp(45px,6vh,58px);margin-top:clamp(11px,1.9vh,25px);font-size:16px}
+  #polar{left:50%;transform:translateX(-50%);margin-top:2px}
+  #globe.boarding .destination{transform:translate(-50%,-42%)}
+  #globe .earthBottom{bottom:calc(1.55vh + env(safe-area-inset-bottom));gap:3px;left:calc(17px + env(safe-area-inset-left))}
+  #globe .directions{left:auto;bottom:calc(1.55vh + 13px + env(safe-area-inset-bottom));right:calc(22px + env(safe-area-inset-right));transform:none;font-size:11px;gap:7px;letter-spacing:.04em}
+  #globe .worldRail{right:calc(1.25vw + env(safe-area-inset-right))}
+  #hud #place{max-width:34vw}
+}
+@media(max-width:740px) and (max-aspect-ratio:21/20){
+  #globe{--planet-y:32%;--disc:min(45.9vh,84vw)}
+  .brand{font-size:20px;gap:13px;letter-spacing:.12em}
+  .brand .emblem{width:32px;height:32px}
+  .brand .emblem svg{width:43px;height:43px}
+  .brand .emblem:after{width:20px;height:20px}
+  .brand small{font-size:7px;letter-spacing:.235em;margin-top:7px}
+  .earthMenu{gap:2px}
+  #finder{min-width:0;gap:7px;padding:0 11px;margin:0 5px 0 0;height:36px}
+  #finder svg{width:17px;height:17px}
+  #finder span{font-size:0}
+  #finder span:before{content:'搜索';font-size:12px}
+  #finder kbd{display:none}
+  #globe .earthTools{left:calc(5vw + env(safe-area-inset-left));right:calc(3.3vw + env(safe-area-inset-right));top:calc(clamp(14px,2.6vh,26px) + env(safe-area-inset-top))}
+  #globe .tool{min-width:36px}
+  #globe .worldRail{right:calc(1vw + env(safe-area-inset-right))}
+  .worldRail .tool{background:#0310214f;height:36px}
+  #earthCenter{margin-top:11px}
+  #globe .earthBottom{bottom:calc(1.2vh + env(safe-area-inset-bottom));left:calc(3vw + env(safe-area-inset-left))}
+  .playScore{width:32px;height:32px}
+  .playScore svg{width:13px;height:13px}
+  .bars,.score>span:nth-child(2){display:none}
+  #globe .directions{font-size:10px;bottom:calc(1.2vh + 13px + env(safe-area-inset-bottom));gap:5px;right:calc(4vw + env(safe-area-inset-right))}
+  .directions svg{width:15px;height:15px}
+  #globe .destination{top:73.1%}
+  #globe .destination:has(#polar:not([hidden])){top:71.9%}
+  #skyWeather{top:calc(var(--lift) + 98px + env(safe-area-inset-top))}
+  #hud #place{max-width:38vw}
+}
+@media(max-width:385px) and (max-aspect-ratio:21/20){
+  #globe .earthTools{right:8px}
+  #globe{--controls:78vw}
+  .departure button{font-size:13px;gap:6px}
+  .directions svg{display:none}
+  #globe .directions{letter-spacing:0}
+  #cityButton{font-size:37px}
+  #handbook,#expand{min-width:32px!important}
+}
+@media(max-height:725px) and (max-aspect-ratio:21/20){
+  #globe{--planet-y:30.5%;--disc:min(41.5vh,78vw)}
+  #cityButton{font-size:34px;margin:6px -15px 6px 0}
+  #cityButton.long{font-size:26px}
+  #cityButton.verylong{font-size:19px}
+  #globe .destination{top:71%}
+  #globe .destination:has(#polar:not([hidden])){top:69.5%}
+  #almanac{display:none}
+  .departure{margin-top:11px;padding-top:5px}
+  #enter{margin-top:11px;height:43px}
+}
+@media(max-height:540px) and (min-aspect-ratio:21/20){
+  #globe{--controls:clamp(187px,30vw,230px);--planet-y:51.5%;--left:5%;--planet-x:65.5%;--disc:min(74vh,47vw)}
+  #globe .earthTools{top:max(7px,env(safe-area-inset-top));left:calc(4vw + env(safe-area-inset-left));right:calc(2.2vw + env(safe-area-inset-right))}
+  .brand{font-size:18px;gap:13px}
+  .brand small{display:none}
+  .brand .emblem{width:28px;height:28px}
+  .brand .emblem:after{width:17px;height:17px}
+  .brand .emblem svg{width:36px;height:36px}
+  #globe .destination{top:51%}
+  #finder{min-width:0;margin-right:8px;height:32px;gap:7px;padding:0 13px}
+  #finder kbd,.score>span:nth-child(2),#almanac,.station i,#roman{display:none}
+  .earthMenu{gap:0}
+  #globe .tool{min-width:35px;height:35px}
+  .station{font-size:11px;gap:5px;max-width:100%}
+  .station svg{width:14px;height:16px}
+  #cityButton{font-size:clamp(30px,9.8vh,42px);margin:8px 0 8px -1px;gap:4px}
+  #cityButton svg{width:16px;height:16px}
+  #cityButton.long{font-size:24px}
+  #cityButton.verylong{font-size:18px}
+  #cityButton.verylong span{max-height:2.5em}
+  .coords{font-size:11px;letter-spacing:.07em;gap:11px}
+  .departure{margin-top:12px;padding-top:6px}
+  .departure button{gap:5px;font-size:12px;height:27px}
+  .departure svg:first-child{width:15px;height:15px}
+  .departure svg:last-child{width:11px}
+  #enter{height:39px;margin-top:9px;font-size:14px}
+  #polar{height:21px;margin-top:3px;font-size:10px;left:auto;right:0}
+  #globe .earthBottom{bottom:calc(5px + env(safe-area-inset-bottom));left:calc(4vw + env(safe-area-inset-left));gap:6px}
+  .score{height:34px}
+  .playScore{width:28px;height:28px}
+  .playScore svg{width:12px;height:12px}
+  #globe .directions{gap:7px;font-size:10px;bottom:calc(8px + env(safe-area-inset-bottom))}
+  .directions svg{display:none}
+  #globe .worldRail{right:calc(.5vw + env(safe-area-inset-right))}
+  #earthCenter{margin-top:9px}
+  #hud #place{max-width:23vw}
+}
+@media(max-height:355px) and (min-aspect-ratio:21/20){
+  #globe .earthBottom{bottom:1px}
+  #globe .destination{top:50%}
+  .station,#finder span,.bars{display:none}
+  #finder{padding:0 8px}
+  .earthMenu .tool{height:31px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #globe,#globe *{transition:none!important;animation:none!important}
+}
+/* Preserve the same reading rhythm for multi-character and long local names. */
+@media(min-aspect-ratio:21/20){
+  #cityButton.wide{font-size:clamp(42px,4.34vw,74px);letter-spacing:.054em;max-width:124%;gap:6px}
+  #cityButton.verylong{max-width:114%;letter-spacing:.015em}
+  #cityButton.verylong span{max-height:3.75em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+}
+@media(max-width:1100px) and (min-aspect-ratio:21/20){
+  #cityButton.wide{font-size:clamp(36px,4.8vw,48px)}
+  #cityButton.verylong{max-width:103%}
+}
+@media(max-height:540px) and (min-aspect-ratio:21/20){
+  #cityButton.wide{font-size:clamp(29px,8vh,39px);max-width:100%;gap:3px}
+  #cityButton.verylong span{-webkit-line-clamp:2;max-height:2.5em}
+  #cityButton.long{max-width:100%}
+}
+@media(max-width:690px) and (min-aspect-ratio:21/20){
+  .departure svg:last-child{display:none}
+  .departure b{display:block;margin:0 2px;flex-shrink:0}
+  .departure button{font-size:12px;gap:5px}
+}
+@media(max-width:540px) and (min-aspect-ratio:21/20){
+  .departure button{font-size:11px;gap:4px}
+  #cityButton.wide{letter-spacing:.02em}
+  #enter{padding:0 5%}
+}
+@media(max-width:740px) and (min-height:501px){
+  #skyWeather{top:calc(91px + var(--lift) + env(safe-area-inset-top));left:var(--edge);transform:none;font-size:11px;letter-spacing:.02em}
+  #hud:has(#exposure:not([hidden])) #skyWeather{top:calc(128px + var(--lift) + env(safe-area-inset-top))}
+}
+@media(max-height:500px) and (max-width:740px){
+  #skyWeather{left:var(--edge);transform:none;top:calc(49px + env(safe-area-inset-top));font-size:10px}
+  #hud:has(#exposure:not([hidden])) #skyWeather{left:auto;right:56px}
+}
+@media(max-width:355px){
+  #clockZone{display:none}
+  #globe .destination:has(#polar:not([hidden])){top:69%}
+  #polar{height:24px;font-size:11px}
+  #intro,#intro.right{bottom:calc(105px + env(safe-area-inset-bottom))}
+  #intro #story{font-size:11px;line-height:1.52}
+  #intro #latin{font-size:9px;letter-spacing:.04em}
+  #hud #place{max-width:33vw}
+  #skyWeather{left:10px}
+}
+@media(max-height:590px) and (min-height:501px) and (max-width:740px){
+  .rail{top:40%}
+  .rail .tool{height:33px}
+  #intro .introTitle{gap:7px}
+  #intro .skyFacts{margin-top:4px}
+}
+@media(max-height:345px){
+  .rail{top:48%}
+  .rail .tool{height:29px}
+  #intro .introTitle .tool{height:22px}
+}
+@media(max-width:559px) and (max-height:500px){
+  #hud #music{display:inline-flex}
+  #hud #place{max-width:25vw}
+}
+@media(max-width:475px) and (max-height:500px){
+  #hud #place{max-width:28vw}
+  #hud #dateText{font-size:11px;letter-spacing:0}
+  #hud .picker svg:last-child,#hud #calendar svg:first-child{display:none}
+  #hud .navbox .tool{min-width:29px}
+}
+@media(min-width:901px) and (max-height:660px){
+  #cityButton.wide{font-size:clamp(38px,7.5vh,50px)}
+  #cityButton.long{font-size:clamp(27px,5.4vh,34px)}
+  #cityButton.verylong{font-size:clamp(19px,3.6vh,24px)}
+}
+@media(min-height:661px) and (min-aspect-ratio:21/20){
+  #cityButton.long{font-size:min(3vw,calc((var(--controls) - 8px) * .146));min-height:1.18em}
+  #cityButton.verylong{font-size:min(2.1vw,calc(var(--controls) * .116))}
+}
+@media(max-width:900px) and (min-aspect-ratio:21/20) and (min-height:541px){
+  #cityButton.long{font-size:clamp(24px,3.3vw,30px)}
+  #cityButton.verylong{font-size:clamp(18px,2.5vw,22px)}
+}

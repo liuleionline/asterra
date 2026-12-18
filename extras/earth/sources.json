@@ -1,0 +1,8 @@
+{
+  "bmarble.jpg": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x5400x2700.jpg",
+  "nmarble.jpg": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg",
+  "cities15000.zip": "https://download.geonames.org/export/dump/cities15000.zip",
+  "clouds.jpg": "https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg",
+  "normal.tif": "https://www.solarsystemscope.com/textures/download/8k_earth_normal_map.tif",
+  "water.tif": "https://www.solarsystemscope.com/textures/download/8k_earth_specular_map.tif"
+}

@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.dat binary
+*.data text eol=lf
+index.html text eol=lf -diff linguist-generated=true
+data/places.json text eol=lf -diff linguist-generated=true
+src/zone-names.json text eol=lf linguist-vendored=true
+assets/icons/*.svg text eol=lf linguist-vendored=true
